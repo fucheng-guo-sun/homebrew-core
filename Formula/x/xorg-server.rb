@@ -1,8 +1,8 @@
 class XorgServer < Formula
   desc "X Window System display server"
   homepage "https://www.x.org"
-  url "https://www.x.org/releases/individual/xserver/xorg-server-21.1.26.tar.xz"
-  sha256 "c8609f9cdafde14de7ec7cb406dac9507add1d536df8d3c3e3d3d9c1cd864066"
+  url "https://www.x.org/releases/individual/xserver/xorg-server-26.1.0.tar.xz"
+  sha256 "c6733ccc95bef576112c8df23ad76284352e339fefbdf60758376522db835f1c"
   license all_of: ["MIT", "APSL-2.0"]
   compatibility_version 1
 
