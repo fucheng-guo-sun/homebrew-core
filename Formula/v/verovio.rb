@@ -1,8 +1,8 @@
 class Verovio < Formula
   desc "Command-line MEI music notation engraver"
   homepage "https://www.verovio.org"
-  url "https://github.com/rism-digital/verovio/archive/refs/tags/version-6.4.1.tar.gz"
-  sha256 "401e555ab19825d6843f662c8d4e40a310f0f63f349461d24b685d6e32209fbc"
+  url "https://github.com/rism-digital/verovio/archive/refs/tags/version-6.5.0.tar.gz"
+  sha256 "bdeb6ae5cfecf64c3989eb81563fde8b51e873879151a093b7d9a5fc558aa373"
   license "LGPL-3.0-only"
   head "https://github.com/rism-digital/verovio.git", branch: "develop"
 
@@ -16,6 +16,11 @@ class Verovio < Formula
   end
 
   depends_on "cmake" => :build
+
+  fails_with :gcc do
+    version "13"
+    cause "Requires C++23 consteval propagation (P2564) for `std::format_string` in `std::map`"
+  end
 
   resource "homebrew-testdata", :test do
     url "https://www.verovio.org/examples/downloads/Ahle_Jesu_meines_Herzens_Freud.mei"
