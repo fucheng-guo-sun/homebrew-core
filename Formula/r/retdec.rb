@@ -143,8 +143,12 @@ class Retdec < Formula
     end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    begin
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+    ensure
+      logs.install Dir["**/*build-*.log"]
+    end
   end
 
   test do
